@@ -1,85 +1,43 @@
+// lib/screens/home_page.dart
 import 'package:flutter/material.dart';
+import 'package:pundi_saku/screens/stats_page.dart';
+import 'package:pundi_saku/screens/transaksi_page.dart';
+import 'package:pundi_saku/screens/scan_page.dart';
+import 'package:pundi_saku/screens/profile_page.dart';
+import 'package:pundi_saku/widgets/bottom_navbar.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _currentIndex = 0;
+
+  // List halaman berdasarkan index navbar
+  final List<Widget> _pages = [
+    const TransaksiPage(),
+    const StatistikPage(),
+    const ScanPage(),
+    const ProfilePage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: Color(0xFF011A5A), // Latar biru tua
-        padding: EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header (Placeholder untuk judul atau saldo)
-            Container(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: Text(
-                'Home', // Ganti dengan judul atau informasi lain
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Poppins',
-                ),
-              ),
-            ),
-            // Konten Utama (Placeholder untuk daftar transaksi atau input)
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Placeholder untuk ringkasan saldo atau grafik
-                    Container(
-                      height: 100, // Ubah ukuran sesuai kebutuhan
-                      color: Colors.grey[200],
-                      child: Center(child: Text('Ringkasan Saldo')),
-                    ),
-                    SizedBox(height: 16),
-                    // Placeholder untuk daftar transaksi
-                    Expanded(
-                      child: Container(
-                        color: Colors.grey[200],
-                        child: Center(child: Text('Daftar Transaksi')),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            // Tombol Aksi (Placeholder untuk input pemasukan/pengeluaran)
-            SizedBox(height: 20),
-            Center(
-              child: ElevatedButton(
-                onPressed: () {
-                  // Placeholder untuk aksi (misal: buka form input)
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFF827BFF),
-                  padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                child: Text(
-                  'Tambah Transaksi',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.white,
-                    fontFamily: 'Poppins',
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
+      ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
       ),
     );
   }

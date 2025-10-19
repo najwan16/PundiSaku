@@ -38,23 +38,25 @@ class _LandingPageState extends State<LandingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final double scaleH = size.height / 800.0;
+    final double scaleW = size.width / 360.0;
+    final double scale = (scaleH < scaleW ? scaleH : scaleW).clamp(0.5, 1.0);
+
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             // Halaman atas: Latar putih dengan gambar sesuai aslinya
             Expanded(
-              flex: 1, // Mengurangi proporsi halaman atas
+              flex: 1,
               child: Container(
                 color: Colors.white,
                 child: Center(
                   child: Image.asset(
                     _pages[_currentPage]['image']!,
-                    fit: BoxFit
-                        .contain, // Menggunakan fit contain agar sesuai aslinya
-                    width:
-                        MediaQuery.of(context).size.width *
-                        1, // Lebar 80% dari layar
+                    fit: BoxFit.contain,
+                    width: size.width * 1,
                     height: double.infinity,
                   ),
                 ),
@@ -62,9 +64,9 @@ class _LandingPageState extends State<LandingPage> {
             ),
             // Halaman bawah: Teks, indikator, dan tombol dengan radius dan margin
             Expanded(
-              flex: 1, // Meningkatkan proporsi halaman bawah agar "naik"
+              flex: 1,
               child: Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Color(0xFF011A5A),
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(50),
@@ -72,16 +74,16 @@ class _LandingPageState extends State<LandingPage> {
                   ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
+                  padding: EdgeInsets.fromLTRB(
                     30.0,
-                    16.0,
+                    16.0 * scale,
                     30.0,
-                    20.0,
-                  ), // Margin kanan kiri 30, bawah 20
+                    20.0 * scale,
+                  ),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Flexible(
+                      Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -90,18 +92,18 @@ class _LandingPageState extends State<LandingPage> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 36,
+                                fontSize: 36 * scale,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: 'Poppins',
                               ),
                             ),
-                            SizedBox(height: 16),
+                            SizedBox(height: 16 * scale),
                             Text(
                               _pages[_currentPage]['description']!,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 16,
+                                fontSize: 16 * scale,
                                 fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w500,
                               ),
@@ -109,14 +111,14 @@ class _LandingPageState extends State<LandingPage> {
                           ],
                         ),
                       ),
-                      SizedBox(height: 32),
+                      SizedBox(height: 32 * scale),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: List.generate(_pages.length, (i) {
                           return Container(
-                            margin: EdgeInsets.symmetric(horizontal: 4),
-                            width: 8,
-                            height: 8,
+                            margin: EdgeInsets.symmetric(horizontal: 4 * scale),
+                            width: 8 * scale,
+                            height: 8 * scale,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: _currentPage == i
@@ -126,10 +128,9 @@ class _LandingPageState extends State<LandingPage> {
                           );
                         }),
                       ),
-                      SizedBox(height: 32),
+                      SizedBox(height: 32 * scale),
                       SizedBox(
-                        width:
-                            double.infinity, // Lebar tombol full dalam padding
+                        width: double.infinity,
                         child: ElevatedButton(
                           onPressed: () {
                             setState(() {
@@ -147,12 +148,12 @@ class _LandingPageState extends State<LandingPage> {
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _currentPage == 2
-                                ? Color(0xFF827BFF)
+                                ? const Color(0xFF827BFF)
                                 : Colors.white,
                             foregroundColor: _currentPage == 2
                                 ? Colors.white
-                                : Color(0xFF011A5A),
-                            padding: EdgeInsets.symmetric(vertical: 12),
+                                : const Color(0xFF011A5A),
+                            padding: EdgeInsets.symmetric(vertical: 12 * scale),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -161,14 +162,14 @@ class _LandingPageState extends State<LandingPage> {
                             _currentPage == 2 ? 'Mulai' : 'Lanjut',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 16 * scale,
                               fontFamily: 'Poppins',
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
                       ),
-                      SizedBox(height: 70),
+                      SizedBox(height: 70 * scale),
                     ],
                   ),
                 ),
