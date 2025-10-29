@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:pundi_saku/screens/auth_page.dart';
 
-class LandingPage extends StatefulWidget {
-  const LandingPage({super.key});
+class LandingScreen extends StatefulWidget {
+  const LandingScreen({super.key});
 
   @override
-  _LandingPageState createState() => _LandingPageState();
+  _LandingScreenState createState() => _LandingScreenState();
 }
 
-class _LandingPageState extends State<LandingPage> {
+class _LandingScreenState extends State<LandingScreen> {
   int _currentPage = 0;
 
   final List<Map<String, String>> _pages = [

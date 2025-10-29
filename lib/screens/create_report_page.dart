@@ -1,19 +1,19 @@
-// lib/screens/transaksi_page.dart
+// lib/screens/create_report_page.dart (Placeholder untuk halaman membuat laporan baru)
 import 'package:flutter/material.dart';
 
-class TransaksiPage extends StatelessWidget {
-  const TransaksiPage({super.key});
+class CreateReportPage extends StatelessWidget {
+  const CreateReportPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Transaksi'),
+        title: const Text('Buat Laporan Baru'),
         backgroundColor: const Color(0xFF011A5A),
       ),
       body: const Center(
         child: Text(
-          'Ini adalah halaman Transaksi',
+          'Ini adalah halaman untuk membuat laporan baru',
           style: TextStyle(fontSize: 24, fontFamily: 'Poppins'),
         ),
       ),

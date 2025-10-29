@@ -71,7 +71,7 @@ class _AuthPageState extends State<AuthPage> {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => HomePage(),
+                                builder: (context) => HomeScreen(),
                               ),
                             );
                           } else {
@@ -91,7 +91,7 @@ class _AuthPageState extends State<AuthPage> {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => HomePage(),
+                                builder: (context) => HomeScreen(),
                               ),
                             );
                           } else {
@@ -109,7 +109,7 @@ class _AuthPageState extends State<AuthPage> {
                         // Logika sign in dengan Google
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(builder: (context) => HomePage()),
+                          MaterialPageRoute(builder: (context) => HomeScreen()),
                         );
                       },
                     ),

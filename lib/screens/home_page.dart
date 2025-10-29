@@ -1,27 +1,27 @@
 // lib/screens/home_page.dart
 import 'package:flutter/material.dart';
-import 'package:pundi_saku/screens/stats_page.dart';
-import 'package:pundi_saku/screens/transaksi_page.dart';
-import 'package:pundi_saku/screens/scan_page.dart';
-import 'package:pundi_saku/screens/profile_page.dart';
+import 'package:pundi_saku/screens/stats_screen.dart';
+import 'package:pundi_saku/screens/transaksi_screen.dart';
+import 'package:pundi_saku/screens/scan_screen.dart';
+import 'package:pundi_saku/screens/profile_screen.dart';
 import 'package:pundi_saku/widgets/bottom_navbar.dart';
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  _HomePageState createState() => _HomePageState();
+  _HomeScreenState createState() => _HomeScreenState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
 
   // List halaman berdasarkan index navbar
   final List<Widget> _pages = [
-    const TransaksiPage(),
-    const StatistikPage(),
-    const ScanPage(),
-    const ProfilePage(),
+    const TransaksiScreen(),
+    const StatistikScreen(),
+    const ScanScreen(),
+    const ProfileScreen(),
   ];
 
   @override

@@ -1,19 +1,19 @@
-// lib/screens/profile_page.dart
+// lib/screens/scan_page.dart
 import 'package:flutter/material.dart';
 
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+class ScanScreen extends StatelessWidget {
+  const ScanScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: const Text('Scan'),
         backgroundColor: const Color(0xFF011A5A),
       ),
       body: const Center(
         child: Text(
-          'Ini adalah halaman Profile',
+          'Ini adalah halaman Scan',
           style: TextStyle(fontSize: 24, fontFamily: 'Poppins'),
         ),
       ),
