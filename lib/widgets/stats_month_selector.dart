@@ -33,7 +33,11 @@ class _StatsMonthSelectorState extends State<StatsMonthSelector> {
           Row(
             children: [
               IconButton(
-                icon: const Icon(Icons.arrow_left, color: Colors.white, size: 30),
+                icon: const Icon(
+                  Icons.arrow_left,
+                  color: Colors.white,
+                  size: 30,
+                ),
                 onPressed: widget.onPrevious,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
@@ -50,7 +54,11 @@ class _StatsMonthSelectorState extends State<StatsMonthSelector> {
               ),
               const SizedBox(width: 4),
               IconButton(
-                icon: const Icon(Icons.arrow_right, color: Colors.white, size: 30),
+                icon: const Icon(
+                  Icons.arrow_right,
+                  color: Colors.white,
+                  size: 30,
+                ),
                 onPressed: widget.onNext,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
@@ -63,11 +71,10 @@ class _StatsMonthSelectorState extends State<StatsMonthSelector> {
             underline: const SizedBox(), // Hilangkan garis bawah
             dropdownColor: const Color(0xFF011A5A), // Background dropdown
             style: const TextStyle(color: Colors.white, fontFamily: 'Poppins'),
-            items: <String>['Mingguan', 'Bulanan', 'Tahunan'].map((String value) {
-              return DropdownMenuItem<String>(
-                value: value,
-                child: Text(value),
-              );
+            items: <String>['Mingguan', 'Bulanan', 'Tahunan'].map((
+              String value,
+            ) {
+              return DropdownMenuItem<String>(value: value, child: Text(value));
             }).toList(),
             onChanged: (String? newValue) {
               if (newValue != null) {

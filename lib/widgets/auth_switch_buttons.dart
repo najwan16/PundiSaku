@@ -24,7 +24,9 @@ class AuthSwitchButtons extends StatelessWidget {
               onPressed: onSwitchToLogin,
               style: ElevatedButton.styleFrom(
                 backgroundColor: isLogin ? Colors.white : Colors.grey[200],
-                foregroundColor: isLogin ? const Color(0xFF011A5A) : Colors.grey[600],
+                foregroundColor: isLogin
+                    ? const Color(0xFF011A5A)
+                    : Colors.grey[600],
                 elevation: 0.0,
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.only(
@@ -41,7 +43,9 @@ class AuthSwitchButtons extends StatelessWidget {
               onPressed: onSwitchToRegister,
               style: ElevatedButton.styleFrom(
                 backgroundColor: !isLogin ? Colors.white : Colors.grey[200],
-                foregroundColor: !isLogin ? const Color(0xFF011A5A) : Colors.grey[600],
+                foregroundColor: !isLogin
+                    ? const Color(0xFF011A5A)
+                    : Colors.grey[600],
                 elevation: 0.0,
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.only(

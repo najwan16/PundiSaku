@@ -17,11 +17,7 @@ class AddFab extends StatelessWidget {
       },
       backgroundColor: const Color(0xFF827BFF), // Warna ungu seperti gambar
       shape: const CircleBorder(), // Bentuk lingkaran sempurna
-      child: const Icon(
-        Icons.add,
-        color: Colors.white,
-        size: 30,
-      ),
+      child: const Icon(Icons.add, color: Colors.white, size: 30),
     );
   }
 }

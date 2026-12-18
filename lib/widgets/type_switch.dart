@@ -36,9 +36,14 @@ class TypeSwitch extends StatelessWidget {
                   if (!isPendapatan) onToggle();
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
-                    color: isPendapatan ? const Color(0xFF011A5A) : Colors.white, // Biru untuk terpilih
+                    color: isPendapatan
+                        ? const Color(0xFF011A5A)
+                        : Colors.white, // Biru untuk terpilih
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(50),
                       bottomLeft: Radius.circular(50),
@@ -60,9 +65,14 @@ class TypeSwitch extends StatelessWidget {
                   if (isPendapatan) onToggle();
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
-                    color: !isPendapatan ? const Color(0xFF827BFF) : Colors.white, // Ungu untuk terpilih
+                    color: !isPendapatan
+                        ? const Color(0xFF827BFF)
+                        : Colors.white, // Ungu untuk terpilih
                     borderRadius: const BorderRadius.only(
                       topRight: Radius.circular(50),
                       bottomRight: Radius.circular(50),

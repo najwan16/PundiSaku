@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
-import 'screens/splash_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'config/supabase_config.dart';
+import 'screens/auth_gate.dart';
 
-void main() {
-  runApp(PundiSakuApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SupabaseConfig.validate();
+  await Supabase.initialize(
+    url: SupabaseConfig.url,
+    publishableKey: SupabaseConfig.publishableKey,
+  );
+  runApp(const PundiSakuApp());
 }
 
 class PundiSakuApp extends StatelessWidget {
@@ -13,7 +21,7 @@ class PundiSakuApp extends StatelessWidget {
     return MaterialApp(
       title: 'PundiSaku',
       debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
+      home: const AuthGate(),
     );
   }
 }

@@ -1,84 +1,95 @@
-// lib/widgets/stats_chart_widget.dart
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:pundi_saku/models/transaction_record.dart';
 
 class StatsChartWidget extends StatelessWidget {
-  const StatsChartWidget({super.key});
+  final List<TransactionRecord> transactions;
+
+  const StatsChartWidget({super.key, required this.transactions});
 
   @override
   Widget build(BuildContext context) {
-    // Data contoh; ganti dengan data dinamis jika perlu
-    final List<Map<String, dynamic>> data = [
-      {'percent': 70, 'label': 'Makanan', 'color': const Color(0xFF827BFF), 'amount': 'Rp 105.000'},
-      {'percent': 20, 'label': 'Transportasi', 'color': const Color(0xFF011A5A), 'amount': 'Rp 30.000'},
-      {'percent': 10, 'label': 'Kesehatan', 'color': const Color(0xFFFFA500), 'amount': 'Rp 15.000'},
+    final grouped = <String, double>{};
+    for (final transaction in transactions) {
+      final category = transaction.categoryName ?? 'Tanpa kategori';
+      grouped[category] = (grouped[category] ?? 0) + transaction.amount;
+    }
+    final total = grouped.values.fold<double>(0, (sum, amount) => sum + amount);
+    final entries = grouped.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    if (entries.isEmpty) return const SizedBox.shrink();
+    final colors = [
+      const Color(0xFF827BFF),
+      const Color(0xFF011A5A),
+      const Color(0xFFFFA500),
+      const Color(0xFF4CAF50),
+      const Color(0xFFE57373),
+      const Color(0xFF26A69A),
     ];
-
     return Column(
       children: [
-        const SizedBox(height: 16),
         SizedBox(
-          height: 200,
+          height: 220,
           child: PieChart(
             PieChartData(
-              sectionsSpace: 0,
-              centerSpaceRadius: 40,
-              sections: data.map((item) => PieChartSectionData(
-                value: item['percent'].toDouble(),
-                color: item['color'],
-                title: '${item['percent']}%',
-                radius: 50,
-              )).toList(),
+              sectionsSpace: 2,
+              centerSpaceRadius: 42,
+              sections: [
+                for (var index = 0; index < entries.length; index++)
+                  PieChartSectionData(
+                    value: entries[index].value,
+                    color: colors[index % colors.length],
+                    title: '${(entries[index].value / total * 100).round()}%',
+                    radius: 62,
+                    titleStyle: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
-        const SizedBox(height: 16),
-        // Label dengan panah (disesuaikan secara manual berdasarkan data)
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            const Row(
-              children: [
-                Icon(Icons.arrow_left, color: Colors.black),
-                Text('Makanan'),
-              ],
-            ),
-            const Row(
-              children: [
-                Text('Transportasi'),
-                Icon(Icons.arrow_right, color: Colors.black),
-              ],
-            ),
-          ],
-        ),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Kesehatan'),
-            Icon(Icons.arrow_right, color: Colors.black),
-          ],
-        ),
-        const SizedBox(height: 16),
-        // List penjelasan
-        ...data.map((item) => _buildStatsItem(
-          '${item['percent']}%',
-          item['label'],
-          item['amount'],
-          item['color'],
-        )),
+        const SizedBox(height: 12),
+        for (var index = 0; index < entries.length; index++)
+          _buildStatsItem(entries[index], total, colors[index % colors.length]),
       ],
     );
   }
 
-  Widget _buildStatsItem(String percent, String category, String amount, Color color) {
+  Widget _buildStatsItem(
+    MapEntry<String, double> entry,
+    double total,
+    Color color,
+  ) {
+    final percent = entry.value / total * 100;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Row(
         children: [
-          Text(percent, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
-          const SizedBox(width: 8),
-          Expanded(child: Text(category)),
-          Text(amount),
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 10),
+          SizedBox(
+            width: 42,
+            child: Text(
+              '${percent.round()}%',
+              style: TextStyle(color: color, fontWeight: FontWeight.bold),
+            ),
+          ),
+          Expanded(child: Text(entry.key)),
+          Text(
+            NumberFormat.currency(
+              locale: 'id_ID',
+              symbol: 'Rp ',
+              decimalDigits: 0,
+            ).format(entry.value),
+          ),
         ],
       ),
     );

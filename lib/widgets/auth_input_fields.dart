@@ -34,7 +34,7 @@ class AuthInputFields extends StatelessWidget {
               AuthTextField(
                 controller: usernameController,
                 prefixIcon: Icons.person,
-                hintText: 'Nama Pengguna',
+                hintText: 'Email',
               ),
               const SizedBox(height: 16.0),
               AuthTextField(
@@ -85,7 +85,9 @@ class AuthInputFields extends StatelessWidget {
                 obscureText: !isConfirmPasswordVisible,
                 suffixIcon: IconButton(
                   icon: Icon(
-                    isConfirmPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                    isConfirmPasswordVisible
+                        ? Icons.visibility
+                        : Icons.visibility_off,
                     color: const Color(0xFF011A5A),
                   ),
                   onPressed: onToggleConfirmPasswordVisibility,
